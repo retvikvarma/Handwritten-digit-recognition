@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AI Neural Network Dark Theme with Neon Accents */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 24 94% 50%; /* orange */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 24 100% 97%; /* light orange tint */
+    --secondary-foreground: 24 94% 30%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 24 100% 97%;
+    --accent-foreground: 24 94% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 24 94% 50%;
+
+    /* AI Theme Colors */
+    --electric-blue: 210 100% 50%;
+    --electric-orange: 24 94% 50%;
+    --neon-purple: 270 100% 70%;
+    --navy-start: 0 0% 100%;
+    --navy-end: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 100%));
+    --gradient-neon: linear-gradient(45deg, hsl(var(--electric-blue)), hsl(var(--neon-purple)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(0 0% 98%));
+    
+    /* Glow Effects */
+    --glow-blue: 0 0 20px hsl(var(--electric-blue) / 0.5);
+    --glow-orange: 0 0 20px hsl(var(--electric-orange) / 0.5);
+    --glow-purple: 0 0 20px hsl(var(--neon-purple) / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  .btn-neon-blue { /* convert to orange primary tone */
+    @apply bg-gradient-to-r from-orange-500 to-orange-400 text-white font-semibold px-6 py-3 rounded-xl;
+    box-shadow: 0 0 20px hsl(var(--electric-orange) / 0.5);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-neon-blue:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(var(--electric-orange) / 0.8);
+  }
+
+  .drawing-canvas {
+    @apply border-2 border-orange-400/40 rounded-2xl bg-white;
+    box-shadow:
+      inset 0 0 10px hsl(24 94% 50% / 0.08),
+      0 0 20px hsl(24 94% 50% / 0.12);
+  }
+}
+
+@layer components {
+  /* Neon glow button effects */
+  .btn-neon-blue {
+    @apply bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-semibold px-6 py-3 rounded-xl;
+    box-shadow: var(--glow-blue);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-neon-blue:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(var(--electric-blue) / 0.8);
+  }
+  
+  .btn-neon-orange {
+    @apply bg-gradient-to-r from-orange-500 to-red-400 text-white font-semibold px-6 py-3 rounded-xl;
+    box-shadow: var(--glow-orange);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-neon-orange:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(var(--electric-orange) / 0.8);
+  }
+
+  /* Animated text effects */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--electric-orange) / 0.5);
+  }
+  
+  .text-neon {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card with neon border */
+  .card-neon {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--electric-blue) / 0.3);
+    box-shadow: 0 0 20px hsl(var(--electric-blue) / 0.1);
+    transition: var(--transition-smooth);
+  }
+  
+  .card-neon:hover {
+    border-color: hsl(var(--electric-blue) / 0.6);
+    box-shadow: 0 0 30px hsl(var(--electric-blue) / 0.2);
+  }
+
+  /* Navigation underline animation */
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-foreground transition-colors duration-300;
+  }
+  
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300;
+    content: '';
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* Canvas drawing area */
+  .drawing-canvas {
+    @apply border-2 border-electric-blue/30 rounded-2xl bg-black;
+    box-shadow: 
+      inset 0 0 20px hsl(var(--electric-blue) / 0.1),
+      0 0 30px hsl(var(--electric-blue) / 0.2);
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+  
+  .animate-typing {
+    animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid hsl(var(--electric-orange));
+  }
+  
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: hsl(var(--electric-blue));
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 5px hsl(var(--electric-blue) / 0.5);
+  }
+  to {
+    text-shadow: 0 0 20px hsl(var(--electric-blue) / 0.8), 0 0 30px hsl(var(--neon-purple) / 0.4);
+  }
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap');
